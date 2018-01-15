@@ -2,7 +2,7 @@
 
 ## 1. Start wallet from command line
 
-​	cli_wallet.exe --chain-id 4a93e8abe6ab5f2b935d692e13eea73cdbfb288959fb41640b829d25b7f4bd84    --server-rpc-endpoint ws://118.197.135.23:44447
+​	cli_wallet.exe --chain-id 4a93e8abe6ab5f2b935d692e13eea73cdbfb288959fb41640b829d25b7f4bd84    --server-rpc-endpoint ws://118.190.159.23:11117    --rpc-http-endpoint=127.0.0.1:8059
 
 ​	parameter：
 
@@ -10,11 +10,29 @@
 ​        4a93e8abe6ab5f2b935d692e13eea73cdbfb288959fb41640b829d25b7f4bd84 :  Value of block chain ID  
 ​       --server-rpc-endpoint ：   Node server  
 
-​      ws://118.197.135.23:44447 : Node server address
+​      ws://118.190.159.23:11117 : Node server address
+
+​     --rpc-http-endpoint=127.0.0.1:8059 :  http server,listen to port 8059
+
+   
 
 
 
-## 2. Set password for local wallet (applies for first-time registration)
+## 2.Fetching data for the whole blockchain
+
+Command:  curl --data '{"jsonrpc": "2.0", "method": "info", "params": ["init0", 10], "id": 1}' http://127.0.0.1:8059/rpc.  
+
+Parameter.  
+
+--data :Send data in the way of Post.  
+
+'{"jsonrpc": "2.0", "method": "info", "params": ["init0", 10], "id": 1}' ：   Sending contents   
+
+http://127.0.0.1:8059/rpc : url
+
+
+
+## 3. Set password for local wallet (applies for first-time registration)
 
 set_password 12345678  
 
@@ -23,7 +41,7 @@ set_password 12345678
 
 
 
-## 3.Unlocking the wallet
+## 4.Unlocking the wallet
 
 unlock 12345678  
 
@@ -32,7 +50,7 @@ parameter:
 
 
 
-## 4.Importing private key
+## 5.Importing private key
 
 import_key test1  5JsJAqnqTLzm5FFFGB5ux49DCAAeYrfx2rbaT8KcQA3EZKvEoLh  
 
@@ -42,7 +60,7 @@ test1 : Username
 
 
 
-## 5.  Transfer  
+## 6.  Transfer  
 
 transfer test1 init0 100 BDS  "sfsfds"  true  0  BDS  
 
@@ -89,7 +107,7 @@ BDS    :   Currency for fee
 
 
 
-## 6.Transfer2
+## 7.Transfer2
 
 like transfer,but return signed_transaction;
 
@@ -99,7 +117,7 @@ like transfer,but return signed_transaction;
 
 
 
-## 7. Check account transaction history
+## 8. Check account transaction history
 
 get_account_history test1 100  
 
@@ -109,7 +127,7 @@ test1:  Username
 
 
 
-## 8.Check transaction details
+## 9.Check transaction details
 
 get_account_history1  test1 100  1.11.0  
 
@@ -127,7 +145,7 @@ To check another previous 100 records, you can take “the smallest id of json m
 
 
 
-## 9.How to confirm that a transaction has been completed?
+## 10.How to confirm that a transaction has been completed?
 
  In a blockchain environment, all transactions require confirmation from nodes in order to determine that a transaction has been completed..     
 
@@ -147,15 +165,3 @@ To check another previous 100 records, you can take “the smallest id of json m
 
 
 
-
-## 10.Fetching data for the whole blockchain
-
-Command:  curl --data '{"jsonrpc": "2.0", "method": "info", "params": ["init0", 10], "id": 1}' http://127.0.0.1:8059/rpc.  
-
-Parameter.  
-
---data :Send data in the way of Post.  
-
-'{"jsonrpc": "2.0", "method": "info", "params": ["init0", 10], "id": 1}' ：   Sending contents   
-
-http://127.0.0.1:8059/rpc : url
