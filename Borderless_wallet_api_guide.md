@@ -109,7 +109,7 @@ BDS    :   Currency for fee
 
 ## 7.Transfer2
 
-like transfer,but return signed_transaction;
+like transfer,but returns the transaction ID along with the signed transaction.
 
 
 
