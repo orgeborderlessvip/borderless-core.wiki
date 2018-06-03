@@ -23,7 +23,7 @@ The Boost which ships with Ubuntu 14.04 is too old.  You need to download the Bo
 ## Build Borderless Core
 
     cd ..
-    git clone https://github.com/orgeborderlessvip/borderless-core.git
+    git clone https://github.com/orgeborderlessvip/Borderless-core-lastest.git
     cd Borderless-core
     git submodule update --init --recursive
     cmake -DBOOST_ROOT="$BOOST_ROOT" -DCMAKE_BUILD_TYPE=Release .
