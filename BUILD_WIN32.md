@@ -19,7 +19,7 @@ mkdir D:\Borderless
 ```
 D:
 cd D:\Borderless
-git clone https://github.com/orgeborderlessvip/borderless-core.git
+git clone https://github.com/orgeborderlessvip/Borderless-core-lastest.git
 cd Borderless-core
 git submodule update --init --recursive
 ```
