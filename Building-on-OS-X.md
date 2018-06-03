@@ -31,7 +31,7 @@
 
 7. Clone the Graphene repository:
    ```
-   git https://github.com/orgeborderlessvip/Borderless-core-lastest.git
+   git clone https://github.com/orgeborderlessvip/Borderless-core-lastest.git
    cd borderless-core
    ```
 
